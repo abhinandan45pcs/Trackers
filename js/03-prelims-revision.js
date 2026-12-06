@@ -519,6 +519,18 @@ const RevisionTool = (function () {
   // ── Dashboard (greeting + subject boxes) ──
   const SUBJ_COLORS = ['#4A43A8','#1F9AB3','#2E9B4A','#E08A12','#D6409F','#7C5CFF','#E04848','#0F766E'];
   function openSubject(sub){ current = sub; render(); const t = document.getElementById('rev-tabs'); if (t) window.scrollTo({ top: t.offsetTop - 20, behavior:'smooth' }); }
+  // Multi-colour progress ring: green (fresh) + yellow (soon) + red (overdue) arcs, each sized in proportion to its topic count
+  function segRing(cx, cy, r, sw, total, fresh, soon, over) {
+    const C = 2 * Math.PI * r;
+    let off = 0;
+    const seg = (n, col) => {
+      if (!total || !n) return '';
+      const len = n / total * C;
+      const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" transform="rotate(-90 ${cx} ${cy})" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;
+      off += len; return el;
+    };
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${sw}"/>` + seg(fresh,'#3FA34D') + seg(soon,'#E3A21A') + seg(over,'#D64545');
+  }
   function renderDashboard() {
     const el = document.getElementById('rev-dashboard');
     if (!el) return;
@@ -526,6 +538,8 @@ const RevisionTool = (function () {
     subjects.forEach(s => (data[s]||[]).forEach(ch => all.push(ch)));
     const total = all.length, started = all.filter(c => c.lastRevised).length;
     const pct = total ? Math.round(started / total * 100) : 0;
+    const tot = { f:0, s:0, o:0 };
+    all.forEach(ch => { const d = daysSince(ch.lastRevised); if (d === null) return; if (d >= 15) tot.o++; else if (d >= 8) tot.s++; else tot.f++; });
     const wk = {}; for (let i = 0; i < 7; i++) wk[isoDay(-i)] = 1;
     const weekTopics = all.filter(c => [...revisionDates(c)].some(d => wk[d])).length;
     const h = new Date().getHours();
@@ -537,7 +551,7 @@ const RevisionTool = (function () {
       <h2>${greet} <span class="wave">👋</span></h2>
       <p class="dsub">${dateStr} · here is where your Prelims preparation stands</p>
       <div class="d-ringrow">
-        <div class="d-ring"><svg viewBox="0 0 160 160" width="150" height="150"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--track)" stroke-width="16"/><circle cx="80" cy="80" r="70" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 80 80)" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}"/></svg>
+        <div class="d-ring"><svg viewBox="0 0 160 160" width="150" height="150">${segRing(80,80,70,16,total,tot.f,tot.s,tot.o)}</svg>
           <div class="d-ringc"><b>${pct}%</b><span>started</span></div></div>
         <div class="d-text">You have started <b>${started}</b> of <b>${total}</b> topics.<br><b>${total-started}</b> still to begin.</div>
       </div>
@@ -553,7 +567,7 @@ const RevisionTool = (function () {
       const R = 19, C = 2 * Math.PI * R;
       return `<div class="sbox${s===current?' sel':''}" style="--c:${c};--rc:${rc}" onclick="revOpenSubject('${esc(s)}')">
         <div class="sb-head">
-          <div class="sb-ring"><svg viewBox="0 0 48 48" width="52" height="52"><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--track)" stroke-width="5"/><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--rc)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${p}%</b></div>
+          <div class="sb-ring"><svg viewBox="0 0 48 48" width="52" height="52">${segRing(24,24,R,5,n,cnt.f,cnt.s,cnt.o)}</svg><b>${p}%</b></div>
           <div class="sb-meta"><span class="sb-name">${esc(s)}</span><span class="sb-count">${st} of ${n} topics started</span></div>
         </div>
         <div class="dots">${dots || '<span class="sb-none">No topics yet</span>'}</div>

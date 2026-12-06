@@ -341,7 +341,7 @@
   #tool-revision .sbox{background:var(--surface);border:1px solid var(--border);border-left:1px solid var(--border)}
   #tool-revision .sbox::before{display:none}
   #tool-revision .sbox.sel{box-shadow:0 0 0 2px var(--accent)}
-  #tool-revision .sb-ring b{color:var(--rc)}
+  #tool-revision .sb-ring b{color:var(--text,inherit)}
 
   /* ── Laptop layout: 25% greeting / 75% subjects ── */
   #tool-revision main{max-width:1600px;padding:16px 20px}
