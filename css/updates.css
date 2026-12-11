@@ -1,0 +1,21 @@
+/* ===== UPDATES (inside the profile menu, above Log out) ===== */
+#profile-btn.has-update::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
+.pm-title .up-new{margin-left:6px;font-size:9px;letter-spacing:.4px;padding:1px 6px;border-radius:9px;background:var(--red);color:#fff;vertical-align:1px}
+.pm-title .up-new[hidden]{display:none}
+#up-details,#up-details summary,#up-details summary span,#up-list{max-height:230px;overflow-y:auto;margin-top:4px;padding-right:2px}
+.up-item{border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;margin-bottom:6px;background:var(--surface)}
+.up-item.unseen{border-color:var(--accent-border);background:var(--accent-bg)}
+.up-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.up-date{font-size:10.5px;color:var(--muted)}
+.up-tag{font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:9px;padding:1px 7px;background:var(--accent-bg);color:var(--accent-text)}
+.up-tag.up-data{background:var(--green-bg);color:var(--green)}
+.up-tag.up-fix{background:var(--amber-bg);color:var(--amber)}
+.up-tag.up-design{background:var(--red-bg);color:var(--red)}
+.up-title{font-size:12.5px;font-weight:600;line-height:1.35;color:var(--text)}
+.up-points{margin:5px 0 0;padding-left:16px;color:var(--muted);font-size:11.5px;line-height:1.5}
+.up-points li{margin-bottom:2px}
+/* chapter Theme box (Mains Revision) + small tags */
+:where(#tool-mains) .theme-box{margin-top:12px;padding:9px 12px;border-radius:var(--radius);background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-text);font-size:12.5px;line-height:1.55}
+:where(#tool-mains) .theme-title{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px;opacity:.8}
+:where(#tool-mains) .pyq-topic{font-weight:700}
+:where(#tool-mains) .legacy-tag{background:var(--amber-bg);color:var(--amber);border-color:transparent}
